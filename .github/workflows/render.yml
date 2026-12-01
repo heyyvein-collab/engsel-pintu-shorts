@@ -1,0 +1,31 @@
+name: Render video
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bisa dijalankan manual dari tab Actions
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Siapkan browser Remotion
+        run: npx remotion browser ensure
+
+      - name: Render
+        run: npx remotion render src/index.ts HingeShort out/engsel.mp4
+
+      - name: Upload hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: engsel-mp4
+          path: out/engsel.mp4
