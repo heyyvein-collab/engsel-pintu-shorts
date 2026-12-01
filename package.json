@@ -1,0 +1,19 @@
+{
+  "name": "engsel-pintu-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "build": "remotion render src/index.ts HingeShort out/engsel.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.4.0"
+  }
+}
